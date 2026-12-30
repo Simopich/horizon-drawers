@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "simple_drawers:oak_drawer",
+    "simple_drawers:spruce_drawer",
+    "simple_drawers:birch_drawer"
+  ]
+}

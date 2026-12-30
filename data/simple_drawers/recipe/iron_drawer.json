@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "simple_drawers:oak_drawer"
+  },
+  "result": {
+    "id": "simple_drawers:iron_drawer",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "simple_drawers:block/iron_drawer_top",
+    "front": "simple_drawers:block/iron_drawer_front",
+    "side": "simple_drawers:block/iron_drawer_side"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "simple_drawers:oak_drawer",
+    "count": 1
+  }
+}

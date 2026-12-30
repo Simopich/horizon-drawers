@@ -1,0 +1,15 @@
+[package]
+name = "simple_drawers"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Original pure Rust/WASM bulk storage drawer mod for Horizon Skyblock with Lock, Void, Capacity Upgrades, ITEMS capability, comparator output, and touch-friendly GUI."
+
+[package.metadata.horizon]
+sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

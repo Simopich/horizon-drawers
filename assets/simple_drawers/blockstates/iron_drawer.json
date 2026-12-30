@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "simple_drawers:block/iron_drawer"
+    },
+    "facing=east": {
+      "model": "simple_drawers:block/iron_drawer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "simple_drawers:block/iron_drawer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "simple_drawers:block/iron_drawer",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "block.simple_drawers.oak_drawer": "Oak Drawer",
+  "block.simple_drawers.spruce_drawer": "Spruce Drawer",
+  "block.simple_drawers.birch_drawer": "Birch Drawer",
+  "block.simple_drawers.iron_drawer": "Iron Drawer",
+  "item.simple_drawers.drawer_key": "Drawer Key",
+  "item.simple_drawers.capacity_upgrade": "Capacity Upgrade",
+  "item.simple_drawers.void_upgrade": "Void Upgrade"
+}
