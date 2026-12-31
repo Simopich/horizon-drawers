@@ -1,6 +1,6 @@
 id = "simple_drawers"
 name = "Simple Drawers"
-version = "0.1.1"
+version = "0.1.2"
 description = "High-capacity single-item bulk storage drawers for Horizon Skyblock (Oak, Spruce, Birch, Iron) with Lock, Void, Capacity Upgrades, ITEMS capability, comparator output, and touch-friendly GUI."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "be1b37a2dd20f54b4d875124030a3340a6736b96fe1786916ccbb370e636477c4a0bd86ee175878c2f051c7a3e501b9fe2c7746a1d12e32cff74e09e2d8db555"
+sha512 = "af3dbfa7ed4f758e3ffa4c18af5ba135b64a06d40404e09d62e5a4aaabf0a094aa61068d339c699c5d37e9f28e5bf27d39550ebb0e87725bb2a8b62f926ad267"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
