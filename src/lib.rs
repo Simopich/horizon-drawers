@@ -340,6 +340,41 @@ impl DrawerState {
         nbt.insert(NBT_UPGRADES.into(), Tag::Int(self.upgrades as i32));
     }
 
+    pub fn write_open_waila_nbt(&self, nbt: &mut Compound, base_stacks: u32) {
+        let cap = self.capacity(base_stacks);
+        let mut ow = Compound::new();
+        let item_label = self.item_id.as_deref().unwrap_or("Empty");
+        ow.insert(
+            "lines".into(),
+            Tag::List(vec![
+                Tag::String(format!("Item: {item_label}").as_str().into()),
+                Tag::String(format!("Count: {} / {cap}", self.count).as_str().into()),
+            ]),
+        );
+        let mut details = Vec::new();
+        if self.locked {
+            details.push(Tag::String("Locked".into()));
+        }
+        if self.void_installed {
+            let status = if self.void_mode { "Void: On" } else { "Void: Off" };
+            details.push(Tag::String(status.into()));
+        }
+        if self.upgrades > 0 {
+            details.push(Tag::String(format!("Upgrades: {}/{}", self.upgrades, MAX_UPGRADES).as_str().into()));
+        }
+        if !details.is_empty() {
+            ow.insert("detail_lines".into(), Tag::List(details));
+        }
+        let mut bar = Compound::new();
+        bar.insert("label".into(), Tag::String("Storage".into()));
+        bar.insert("value".into(), Tag::Int(self.count.min(cap) as i32));
+        bar.insert("max".into(), Tag::Int(cap.max(1) as i32));
+        bar.insert("color".into(), Tag::String("#4CAF50".into()));
+        ow.insert("bar".into(), Tag::Compound(bar));
+        ow.insert("hide_contents".into(), Tag::Byte(1));
+        nbt.insert("open_waila".into(), Tag::Compound(ow));
+    }
+
     pub fn data_slots(&self, tier_idx: usize, base_stacks: u32) -> Vec<i32> {
         let mut slots = vec![0i32; DATA_LEN];
         slots[DATA_COUNT] = self.count as i32;
@@ -391,6 +426,7 @@ fn save_drawer_state(
 ) {
     let mut nbt = be.data(host).unwrap_or_default();
     state.write_to_nbt(&mut nbt);
+    state.write_open_waila_nbt(&mut nbt, base_stacks);
     let _ = be.replace_data(host, nbt);
     let _ = be.set_data_slots(host, state.data_slots(tier_idx, base_stacks));
     let _ = be.set_changed(host);
